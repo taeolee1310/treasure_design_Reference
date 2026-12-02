@@ -2,6 +2,7 @@ import { useMemo, useState } from "react"
 import { Hero, wrap } from "@/components/Hero"
 import { Toolbar } from "@/components/Toolbar"
 import { Browse, SearchResults } from "@/components/Results"
+import { FavNotice } from "@/components/FavNotice"
 import { runQuery } from "@/lib/engine"
 
 const scrollToToolbar = () => {
@@ -41,6 +42,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <FavNotice />
     </>
   )
 }

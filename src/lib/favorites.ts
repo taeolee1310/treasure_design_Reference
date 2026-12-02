@@ -32,14 +32,41 @@ const subscribe = (f: () => void) => {
   }
 }
 
+/** 찜이 어디에 저장되는지 알려 주는 문장. 처음 찜할 때의 안내와 찜 목록 안내가 같은 문장을 쓴다. */
+export const FAV_STORAGE_NOTE = "찜은 이 브라우저에만 저장돼요. 시크릿 모드나 다른 기기·브라우저에서는 보이지 않아요."
+
+// 처음 찜할 때 한 번만 보여 주는 안내. "알겠어요"를 누르면 다시 나오지 않는다.
+const NOTICE_KEY = "ui-ux-treasure:fav-notice:v1"
+const noticeSeen = () => {
+  try {
+    return localStorage.getItem(NOTICE_KEY) === "1"
+  } catch {
+    return false
+  }
+}
+let notice = false
+
 export const toggleFav = (name: string) => {
-  favs = favs.includes(name) ? favs.filter((n) => n !== name) : [...favs, name]
+  const adding = !favs.includes(name)
+  favs = adding ? [...favs, name] : favs.filter((n) => n !== name)
   try {
     localStorage.setItem(KEY, JSON.stringify(favs))
   } catch {
     /* 저장이 막힌 환경에서는 이번 방문 동안만 유지된다 */
   }
+  if (adding && !notice && !noticeSeen()) notice = true
+  emit()
+}
+
+export const dismissFavNotice = () => {
+  notice = false
+  try {
+    localStorage.setItem(NOTICE_KEY, "1")
+  } catch {
+    /* 저장이 막힌 환경에서는 다음 방문에 한 번 더 보인다 */
+  }
   emit()
 }
 
 export const useFavs = () => useSyncExternalStore(subscribe, () => favs)
+export const useFavNotice = () => useSyncExternalStore(subscribe, () => notice)

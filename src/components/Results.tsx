@@ -1,5 +1,5 @@
 import { CATEGORIES } from "@/data/sites"
-import { useFavs } from "@/lib/favorites"
+import { FAV_STORAGE_NOTE, useFavs } from "@/lib/favorites"
 import { byName, presets, type QueryResult } from "@/lib/engine"
 import { Grid, Section } from "@/components/Section"
 import { SiteCard } from "@/components/SiteCard"
@@ -11,7 +11,7 @@ function Saved({ empty }: { empty: boolean }) {
   const favs = useFavs()
   if (!favs.length && !empty) return null
   return (
-    <Section id="fav" num="♥" title="찜한 사이트" count={favs.length}>
+    <Section id="fav" num="♥" title="찜한 사이트" count={favs.length} tip={FAV_STORAGE_NOTE}>
       {favs.length ? (
         <Grid>
           {favs.map((n) => (
