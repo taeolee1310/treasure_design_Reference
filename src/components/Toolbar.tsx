@@ -13,7 +13,7 @@ export function Toolbar({ active, onActive }: Props) {
     { id: "all", short: "전체", n: ALL.length }, ...CATEGORIES.map((c) => ({ id: c.id, short: c.short, n: c.items.length })),
   ]
   return (
-    <div id="toolbar" className="sticky top-0 z-20 mt-8 border-b border-line bg-bg/85 backdrop-blur-[14px]">
+    <div id="toolbar" className="sticky top-[var(--site-notch-space,0px)] z-20 mt-8 transition-[top] duration-200 ease-out-strong motion-reduce:transition-none border-b border-line bg-bg/85 backdrop-blur-[14px]">
       <div className={`${wrap} py-3`}>
         <div className="-mx-0.5 flex min-w-0 gap-2 overflow-x-auto p-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {chips.map((c) => (

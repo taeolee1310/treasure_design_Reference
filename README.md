@@ -84,23 +84,25 @@ Text Rotate와 Spotlight Card는 새 의존성 없이 CSS로 구현했고, FadeC
 
 ## UI 용어 사전 (/atlas)
 
-맨 위 탭으로 두 화면을 오갑니다. 왼쪽 **보물창고**(`/`)는 이 레퍼런스 갤러리이고, 오른쪽 **UI 용어 사전**(`/atlas/`)은 UI 패턴 523개(40개 주제)를 데모와 함께 보는 [UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)입니다. 한국어는 `/atlas/`, 영어는 `/atlas/en/`이고, 보물창고 첫 화면 안내 칸의 "UI 이름과 쓰임새가 궁금할 때"로도 들어갑니다.
+화면 맨 위에 떠 있는 글래스 노치 탭으로 두 화면을 오갑니다. 왼쪽 **보물창고**(`/`)는 이 레퍼런스 갤러리이고, 오른쪽 **UI 용어 사전**(`/atlas/`)은 UI 패턴 523개(40개 주제)를 데모와 함께 보는 [UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)입니다. 보물창고 첫 화면 안내 칸의 "UI 이름과 쓰임새가 궁금할 때"로도 들어갑니다.
 
-- **출처:** ydj515/ui-pattern-atlas, MIT License. 라이선스 전문은 [public/atlas/LICENSE.txt](public/atlas/LICENSE.txt)에 있습니다.
-- **맨 위 탭과 맨 위로 버튼:** [public/site-chrome.js](public/site-chrome.js) 하나를 두 앱이 같이 씁니다. 맨 위로 버튼은 페이지를 절반 넘게 내리면 오른쪽 아래에 나타나고(두 화면 높이보다 짧은 페이지에서는 나오지 않음), 누르면 맨 위로 올라가며 페이지 제목으로 초점을 옮깁니다. UI 용어 사전의 원래 버튼은 보물창고 안에서만 숨깁니다. Shadow DOM이라 두 앱의 CSS와 섞이지 않고, 어느 쪽에서 보든 크기·위치가 같습니다. 다크 모드는 `<html data-theme>`(UI 용어 사전의 테마 전환)가 있으면 그것을, 없으면 OS 설정을 따릅니다.
-- **들어 있는 것:** `public/atlas/`에는 `/atlas/` 주소용 빌드 결과물만 있습니다. 보물창고 코드와 섞지 않아서 서로의 빌드에 영향을 주지 않습니다.
-- **소스:** 원본 저장소의 `treasure-embed` 브랜치에서 두 곳만 고쳤습니다. 언어 경로에 `/atlas` 접두어를 붙이는 부분과, 보물창고 안에서 원래 맨 위로 버튼을 숨기는 부분입니다. 루트에서 빌드하면 원래와 같습니다.
-- **다시 반영하기:** 원본 폴더에서 빌드한 뒤 [scripts/sync-atlas.mjs](scripts/sync-atlas.mjs)로 옮깁니다. 이 스크립트가 `public/atlas/`를 바꾸고, `_redirects`를 지우고, 라이선스를 복사하고, 탭과 맨 위로 버튼을 넣습니다. Windows에서는 Git Bash가 `/atlas/`를 경로로 바꿔 버리니 빌드는 PowerShell에서 실행하세요.
+- **새로 불러오지 않는 전환:** 사이트는 언제나 보물창고 문서로 열리고, UI 용어 사전은 그 안의 iframe에 처음부터 미리 불러 둡니다. 탭을 누르면 보이는 화면만 바뀌어서(150ms 페이드, 선택 표시는 250ms 이동) 끊김이 없고, 각 화면의 스크롤·검색어·열어 본 항목이 그대로 남습니다.
+- **주소:** 주소창은 `/`와 `/atlas/...`를 씁니다. UI 용어 사전 안에서 항목을 열면 바깥 주소도 따라 바뀌고, 깊은 주소로 바로 들어오기·새로고침·뒤로가기가 됩니다. UI 용어 사전 앱의 실제 파일은 `/atlas-app/`에 있고, iframe 밖에서 직접 열면 `/atlas/...`로 옮겨 갑니다.
+- **노치:** 맨 위에 있거나 위로 스크롤하면 보이고, 아래로 스크롤하면 숨습니다. 보이는 동안 각 화면의 고정 바(보물창고 카테고리 바, UI 용어 사전 헤더·목차 바)는 `--site-notch-space`만큼 내려와 노치 아래에 붙습니다. 색은 지금 보이는 화면의 테마를 따릅니다.
+- **공용 파일:** 노치, 화면 바꾸기, 맨 위로 버튼(페이지를 절반 넘게 내리면 나타남)은 모두 [public/site-chrome.js](public/site-chrome.js)에 있습니다. Shadow DOM이라 두 앱의 CSS와 섞이지 않습니다.
+- **출처:** ydj515/ui-pattern-atlas, MIT License. 라이선스 전문은 [public/atlas-app/LICENSE.txt](public/atlas-app/LICENSE.txt)에 있습니다.
+- **소스:** 원본 저장소의 `treasure-embed` 브랜치에서 두 곳만 고쳤습니다. 언어 경로에 주소 접두어를 붙이는 부분과, 보물창고 안에서 원래 맨 위로 버튼을 숨기는 부분입니다. 루트에서 빌드하면 원래와 같습니다.
+- **다시 반영하기:** 원본 폴더에서 빌드한 뒤 [scripts/sync-atlas.mjs](scripts/sync-atlas.mjs)로 옮깁니다. 이 스크립트가 `public/atlas-app/`을 바꾸고, `_redirects`를 지우고, 라이선스를 복사하고, 바깥 틀을 넣습니다. Windows에서는 Git Bash가 `/atlas-app/`을 경로로 바꿔 버리니 빌드는 PowerShell에서 실행하세요.
 
 ```powershell
 # 원본 폴더에서
 corepack pnpm install --frozen-lockfile
-corepack pnpm exec vite build --base=/atlas/ --outDir dist-atlas --emptyOutDir
+corepack pnpm exec vite build --base=/atlas-app/ --outDir dist-atlas --emptyOutDir
 # 보물창고 폴더에서
 node scripts/sync-atlas.mjs <원본 폴더>
 ```
 
-- **주소 규칙:** `vercel.json`이 `/atlas/...`, `/atlas/en/...`의 깊은 주소를 각 언어의 `index.html`로 보냅니다(`assets/`처럼 파일이 있는 곳은 제외). 비밀번호 문은 `/atlas`에도 똑같이 걸립니다.
+- **주소 규칙(`vercel.json`):** `/atlas`, `/atlas/...`는 보물창고 문서(`/index.html`)로, `/atlas-app/...`과 `/atlas-app/en/...`의 깊은 주소는 각 언어의 `index.html`로 보냅니다(`assets/`처럼 파일이 있는 곳은 제외). 비밀번호 문은 모든 주소에 똑같이 걸립니다.
 
 ## 비밀번호
 

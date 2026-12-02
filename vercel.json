@@ -31,12 +31,20 @@
       "destination": "/blocked-bot"
     },
     {
-      "source": "/atlas/en/:path((?!assets/).*)",
-      "destination": "/atlas/en/index.html"
+      "source": "/atlas",
+      "destination": "/index.html"
     },
     {
-      "source": "/atlas/:path((?!assets/|en/|[^/]+\\.[a-z0-9]+$).*)",
-      "destination": "/atlas/index.html"
+      "source": "/atlas/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/atlas-app/en/:path((?!assets/).*)",
+      "destination": "/atlas-app/en/index.html"
+    },
+    {
+      "source": "/atlas-app/:path((?!assets/|en/|[^/]+\\.[a-z0-9]+$).*)",
+      "destination": "/atlas-app/index.html"
     }
   ]
 }
