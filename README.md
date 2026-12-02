@@ -82,6 +82,26 @@ Text Rotate와 Spotlight Card는 새 의존성 없이 CSS로 구현했고, FadeC
 
 `AI prompt Box`도 검토했지만 framer-motion과 radix 의존성이 붙고 파일·음성 기능까지 있어서 이 서비스에는 무거워 제외했습니다.
 
+## UI 용어 사전 (/atlas)
+
+맨 위 탭으로 두 화면을 오갑니다. 왼쪽 **보물창고**(`/`)는 이 레퍼런스 갤러리이고, 오른쪽 **UI 용어 사전**(`/atlas/`)은 UI 패턴 523개(40개 주제)를 데모와 함께 보는 [UI Pattern Atlas](https://github.com/ydj515/ui-pattern-atlas)입니다. 한국어는 `/atlas/`, 영어는 `/atlas/en/`이고, 보물창고 첫 화면 안내 칸의 "UI 이름과 쓰임새가 궁금할 때"로도 들어갑니다.
+
+- **출처:** ydj515/ui-pattern-atlas, MIT License. 라이선스 전문은 [public/atlas/LICENSE.txt](public/atlas/LICENSE.txt)에 있습니다.
+- **맨 위 탭과 맨 위로 버튼:** [public/site-chrome.js](public/site-chrome.js) 하나를 두 앱이 같이 씁니다. 맨 위로 버튼은 페이지를 절반 넘게 내리면 오른쪽 아래에 나타나고(두 화면 높이보다 짧은 페이지에서는 나오지 않음), 누르면 맨 위로 올라가며 페이지 제목으로 초점을 옮깁니다. UI 용어 사전의 원래 버튼은 보물창고 안에서만 숨깁니다. Shadow DOM이라 두 앱의 CSS와 섞이지 않고, 어느 쪽에서 보든 크기·위치가 같습니다. 다크 모드는 `<html data-theme>`(UI 용어 사전의 테마 전환)가 있으면 그것을, 없으면 OS 설정을 따릅니다.
+- **들어 있는 것:** `public/atlas/`에는 `/atlas/` 주소용 빌드 결과물만 있습니다. 보물창고 코드와 섞지 않아서 서로의 빌드에 영향을 주지 않습니다.
+- **소스:** 원본 저장소의 `treasure-embed` 브랜치에서 두 곳만 고쳤습니다. 언어 경로에 `/atlas` 접두어를 붙이는 부분과, 보물창고 안에서 원래 맨 위로 버튼을 숨기는 부분입니다. 루트에서 빌드하면 원래와 같습니다.
+- **다시 반영하기:** 원본 폴더에서 빌드한 뒤 [scripts/sync-atlas.mjs](scripts/sync-atlas.mjs)로 옮깁니다. 이 스크립트가 `public/atlas/`를 바꾸고, `_redirects`를 지우고, 라이선스를 복사하고, 탭과 맨 위로 버튼을 넣습니다. Windows에서는 Git Bash가 `/atlas/`를 경로로 바꿔 버리니 빌드는 PowerShell에서 실행하세요.
+
+```powershell
+# 원본 폴더에서
+corepack pnpm install --frozen-lockfile
+corepack pnpm exec vite build --base=/atlas/ --outDir dist-atlas --emptyOutDir
+# 보물창고 폴더에서
+node scripts/sync-atlas.mjs <원본 폴더>
+```
+
+- **주소 규칙:** `vercel.json`이 `/atlas/...`, `/atlas/en/...`의 깊은 주소를 각 언어의 `index.html`로 보냅니다(`assets/`처럼 파일이 있는 곳은 제외). 비밀번호 문은 `/atlas`에도 똑같이 걸립니다.
+
 ## 비밀번호
 
 개인용 사이트라서 전체에 6자리 비밀번호를 걸어 두었습니다. [middleware.ts](middleware.ts)가 Vercel에서 캐시보다 앞에 실행되기 때문에, 로그인 전에는 HTML·JS·이미지 어느 것도 내려가지 않고 [로그인 화면](gate/page.ts)만 나갑니다.

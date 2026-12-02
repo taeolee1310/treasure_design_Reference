@@ -29,6 +29,14 @@
         }
       ],
       "destination": "/blocked-bot"
+    },
+    {
+      "source": "/atlas/en/:path((?!assets/).*)",
+      "destination": "/atlas/en/index.html"
+    },
+    {
+      "source": "/atlas/:path((?!assets/|en/|[^/]+\\.[a-z0-9]+$).*)",
+      "destination": "/atlas/index.html"
     }
   ]
 }

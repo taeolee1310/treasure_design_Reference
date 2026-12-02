@@ -8,8 +8,12 @@
     <meta name="description" content="UI 갤러리, 무드보드, 매거진, 에이전시, 리소스, 커뮤니티까지. 프로덕트 디자이너를 위한 레퍼런스 사이트 모음." />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <!-- 맨 위 탭(보물창고 / UI 용어 사전)과 맨 위로 버튼. UI 용어 사전(/atlas/)도 같은 파일을 쓴다. -->
+    <style>site-tabs{display:block;min-height:49px}</style>
+    <script src="/site-chrome.js"></script>
   </head>
   <body>
+    <site-tabs active="treasure"></site-tabs>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

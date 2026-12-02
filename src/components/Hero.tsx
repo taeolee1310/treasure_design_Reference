@@ -17,6 +17,9 @@ const GUIDE: [string, string, string][] = [
   ["배움과 커리어를 이어갈 때", "6. 커뮤니티·교육·커리어", "community"],
 ]
 
+const guideItem =
+  "flex h-full w-full flex-col gap-1 rounded-[14px] border border-line bg-surface px-[18px] py-4 text-left transition duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-accent active:scale-[.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+
 function Rise({ i, children }: { i: number; children: ReactNode }) {
   return (
     <div className="animate-rise" style={{ animationDelay: `${i * 70}ms` }}>
@@ -104,16 +107,19 @@ export function Hero({ current, query, onQuery, onSubmit, onPickWorry, onGuide }
           <ul className="mt-9 grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-3 p-0">
             {GUIDE.map(([title, sub, id]) => (
               <li key={id} className="list-none">
-                <button
-                  type="button"
-                  onClick={() => onGuide(id)}
-                  className="flex h-full w-full flex-col gap-1 rounded-[14px] border border-line bg-surface px-[18px] py-4 text-left transition duration-200 ease-out-strong hover:-translate-y-0.5 hover:border-accent active:scale-[.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
+                <button type="button" onClick={() => onGuide(id)} className={guideItem}>
                   <b className="text-[15px] font-bold">{title}</b>
                   <span className="text-[13px] text-muted">→ {sub}</span>
                 </button>
               </li>
             ))}
+            {/* UI 용어 사전은 같은 사이트의 /atlas/에 들어 있는 별도 앱이라 페이지를 옮겨 간다(맨 위 탭과 같은 곳). */}
+            <li className="list-none">
+              <a href="/atlas/" className={guideItem}>
+                <b className="text-[15px] font-bold">UI 이름과 쓰임새가 궁금할 때</b>
+                <span className="text-[13px] text-muted">→ UI 용어 사전 · 523개</span>
+              </a>
+            </li>
           </ul>
         </Rise>
       </div>
